@@ -22,4 +22,22 @@ public class HomeQuestions {
             return esperado.equals(actual);
         };
     }
+
+    public static Question<Boolean> campoBloqueadoPara(String intento) {
+        return actor -> {
+            actor.attemptsTo(Switch.toDefaultContext(), Switch.toFrame(0));
+            String readOnly = actor.asksFor(Attribute.of(INPUT_DATE).named("readonly"));
+            String actual   = actor.asksFor(Attribute.of(INPUT_DATE).named("value"));
+            return (readOnly != null && !readOnly.isEmpty()) || !intento.equals(actual);
+        };
+    }
+
+    public static Question<Boolean> edicionManualPermitidaPara(String intento) {
+        return actor -> {
+            actor.attemptsTo(Switch.toDefaultContext(), Switch.toFrame(0));
+            String readOnly = actor.asksFor(Attribute.of(INPUT_DATE).named("readonly"));
+            String actual   = actor.asksFor(Attribute.of(INPUT_DATE).named("value"));
+            return (readOnly == null || readOnly.isEmpty()) && intento.equals(actual);
+        };
+    }
 }

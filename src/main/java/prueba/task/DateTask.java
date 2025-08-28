@@ -31,7 +31,6 @@ public class DateTask implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-
         actor.attemptsTo(
                 Switch.toFrame(0),
                 WaitUntil.the(INPUT_DATE, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),

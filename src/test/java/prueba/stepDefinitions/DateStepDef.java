@@ -16,6 +16,7 @@ import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static org.hamcrest.Matchers.is;
 
 import prueba.task.DateTask;
+import prueba.task.TryManualInput;
 import prueba.questions.HomeQuestions;
 
 public class DateStepDef {
@@ -31,6 +32,7 @@ public class DateStepDef {
         theActorCalled("Test").wasAbleTo(Open.url(url));
     }
 
+    // Escenario 1: 15 del mes actual
     @When("selecciona la fecha 15 del mes actual en el campo Date")
     public void seleccionar15MesActual() {
         OnStage.theActorInTheSpotlight().attemptsTo(
@@ -45,6 +47,7 @@ public class DateStepDef {
         );
     }
 
+    // Escenario 2: 10 del siguiente mes
     @When("selecciona la fecha 10 del siguiente mes en el campo Date")
     public void seleccionar10SiguienteMes() {
         OnStage.theActorInTheSpotlight().attemptsTo(
@@ -56,6 +59,21 @@ public class DateStepDef {
     public void validar10SiguienteMes() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(HomeQuestions.fechaSeleccionadaEs(10, 1), is(true))
+        );
+    }
+
+    // Escenario 3: edición manual
+    @When("intenta escribir manualmente {string} en el campo Date")
+    public void intentaEscribirManualmente(String intento) {
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                TryManualInput.withText(intento)
+        );
+    }
+
+    @Then("se permite la edición manual del campo para {string}")
+    public void sePermiteLaEdicionManual(String intento) {
+        OnStage.theActorInTheSpotlight().should(
+                seeThat(HomeQuestions.edicionManualPermitidaPara(intento), is(true))
         );
     }
 }
